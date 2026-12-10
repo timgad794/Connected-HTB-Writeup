@@ -91,6 +91,8 @@ Press ENTER when your listener is ready...
 
 
 Switch back to your Netcat listener terminal. Within a few seconds, you will receive a connection as the root user. You will see the FreePBX banner and the prompt [root@connected /]#.
+
+
 🏁 3. Capture the Flags
 
 Since we have a full root shell, we can retrieve both flags.
