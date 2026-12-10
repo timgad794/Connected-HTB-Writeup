@@ -74,16 +74,6 @@ Tools Used: Nmap, Git, Python (venv), Netcat (nc), Curl.
 
 
 
-***
-
-### 🚀 Next Steps for GitHub:
-1. Go to your new repository.
-2. Click the **pencil icon** to edit `README.md`.
-3. Paste the entire English text above into the editor.
-4. Scroll down, add a commit message like `Added full English writeup`, and click **Commit changes**.
-
-Your repository is now ready to be shared on LinkedIn!
-
 
 
 
