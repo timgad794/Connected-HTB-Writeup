@@ -7,6 +7,7 @@
 
 ## 🔍 1. Reconnaissance (Aufklärung)
 Zuerst wurde die Ziel-IP (`10.129.232.175`) mit Nmap gescannt:
+
 ```bash
 nmap -sCV 10.129.232.175
 ```
