@@ -13,13 +13,15 @@ nmap -sCV 10.129.232.175
 ```
 Ergebnis:
 
-    Port 22 (SSH): OpenSSH 7.4
+Port 22 (SSH): OpenSSH 7.4
 
-    Port 80/443 (HTTP/HTTPS): Apache httpd 2.4.6 (CentOS) mit PHP 7.4.16
+Port 80/443 (HTTP/HTTPS): Apache httpd 2.4.6 (CentOS) mit PHP 7.4.16
 
-    Der Webserver leitete auf connected.htb weiter. Dies wurde in der /etc/hosts-Datei eingetragen.
+Der Webserver leitete auf connected.htb weiter. Dies wurde in der /etc/hosts-Datei eingetragen.
+
 
 Die Analyse der Webanwendung zeigte, dass es sich um eine FreePBX-Instanz handelt.
+
 
 💥 2. Ausnutzung der Schwachstelle (Exploitation)
 
@@ -27,13 +29,14 @@ Die Maschine war anfällig für CVE-2025-57819, einer unauthentifizierten SQL-In
 
 Anstatt die SQL-Injection manuell auszunutzen, wurde ein öffentlicher Proof-of-Concept (PoC) verwendet, der die gesamte Angriffskette automatisiert:
 
-    SQL-Injection: Erstellt einen neuen Admin-Benutzer oder injiziert einen Cronjob.
+SQL-Injection: Erstellt einen neuen Admin-Benutzer oder injiziert einen Cronjob.
 
-    Cronjob: Legt eine PHP-Webshell im Web-Verzeichnis ab.
+Cronjob: Legt eine PHP-Webshell im Web-Verzeichnis ab.
 
-    Webshell: Führt Befehle als Benutzer asterisk aus.
+Webshell: Führt Befehle als Benutzer asterisk aus.
 
-    Privilegieneskalation: Nutzt incron (Dateiüberwachung), um ein Skript als root auszuführen.
+Privilegieneskalation: Nutzt incron (Dateiüberwachung), um ein Skript als root auszuführen.
+
 
 🛠️ Vorbereitung des Exploits
 
@@ -65,12 +68,57 @@ Der Exploit führte die SQL-Injection erfolgreich durch, platzierte die Webshell
 
 Nach dem Erhalt der Root-Shell wurden die Flags ausgelesen:
 
-    User Flag: 9edbce19b54df5e6b5cbc88765ccadaa
+User Flag: 9edbce19b54df5e6b5cbc88765ccadaa
 
-    Root Flag: 4e5a680e68c239b5198a1fa5826c0328
+Root Flag: 4e5a680e68c239b5198a1fa5826c0328
 
 
+🧹 4. Aufräumen
 
+Die während des Angriffs erstellte Webshell (shell.php) wurde manuell entfernt, um keine Spuren zu hinterlassen.
+📝 Fazit
+
+Die Maschine "Connected" demonstriert die Gefahr von ungepatchten Webanwendungen (FreePBX) und der Verkettung von Schwachstellen (SQLi -> RCE -> Root). Die Nutzung von incron für die Privilegieneskalation ist ein klassisches Szenario in Linux-Umgebungen, die Dateiüberwachungssysteme einsetzen.
+
+Tools: Nmap, Git, Python (venv), Netcat, Curl.
+
+
+### 💾 Schritt 3: Speichern (Commit)
+Scrolle nach unten auf der Seite. 
+1. Unter "Commit changes" kannst du eine Nachricht eingeben, z.B. `Initial commit: Connected HTB Writeup`.
+2. Klicke auf den grünen Button **"Commit changes"**.
+
+    ```bash
+    ### 🖼️ Schritt 4 (Optional): Screenshots hinzufügen
+    Deine anderen Repos (wie Unclaimed) haben oft Bilder. Wenn du deine Terminal-Screenshots (Exploit-Erfolg und Root-Shell) im       Repository haben willst:
+    1. Klicke im Repository auf **"Add file"** -> **"Upload files"**.
+    2. Lade deine Bilder hoch (z.B. `exploit.png` und `shell.png`).
+    3. Gehe zurück zur `README.md`, klicke auf Bearbeiten und füge ganz unten folgenden Code ein:
+    ```markdown
+    ## 📸 Screenshots
+    ![SQLi Confirmed](exploit.png)
+    ![Root Shell](shell.png)
+
+
+💼 Schritt 5: Der LinkedIn-Post
+
+Wenn das Repository fertig ist, kopiere den Link (z.B. https://github.com/timqad794/Connected-HTB-Writeup) und poste ihn auf LinkedIn. Hier ist der Text:
+
+🚀 Just pwned the "Connected" box on Hack The Box! 🚀
+
+Today I successfully completed the "Connected" machine. This was a great exercise in full-chain exploitation, combining web vulnerabilities with Linux privilege escalation.
+
+The Attack Path:
+    1️⃣ Recon: Nmap revealed a FreePBX instance running on Apache/CentOS.
+    2️⃣ Exploit (CVE-2025-57819): Chained an Unauthenticated SQL Injection to drop a webshell and achieve RCE as the asterisk user.
+    3️⃣ PrivEsc: Leveraged an incron misconfiguration to trigger a payload as root.
+    4️⃣ Flags: Captured both User and Root flags! 🚩
+
+Key Takeaway: Always patch third-party web applications like FreePBX. A simple SQLi can quickly escalate to a full system compromise if file system permissions and cron/incron jobs are not properly secured.
+
+I've documented the entire step-by-step solution in my GitHub repository. Check it out here: [Link einfügen]
+
+#HackTheBox #CyberSecurity #PenetrationTesting #CVE202557819 #FreePBX #InfoSec #RedTeam #LinuxPrivEsc
 
 
 
