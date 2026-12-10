@@ -100,26 +100,6 @@ Scrolle nach unten auf der Seite.
     ![Root Shell](shell.png)
 
 
-💼 Schritt 5: Der LinkedIn-Post
-
-Wenn das Repository fertig ist, kopiere den Link (z.B. https://github.com/timqad794/Connected-HTB-Writeup) und poste ihn auf LinkedIn. Hier ist der Text:
-
-🚀 Just pwned the "Connected" box on Hack The Box! 🚀
-
-Today I successfully completed the "Connected" machine. This was a great exercise in full-chain exploitation, combining web vulnerabilities with Linux privilege escalation.
-
-The Attack Path:
-    1️⃣ Recon: Nmap revealed a FreePBX instance running on Apache/CentOS.
-    2️⃣ Exploit (CVE-2025-57819): Chained an Unauthenticated SQL Injection to drop a webshell and achieve RCE as the asterisk user.
-    3️⃣ PrivEsc: Leveraged an incron misconfiguration to trigger a payload as root.
-    4️⃣ Flags: Captured both User and Root flags! 🚩
-
-Key Takeaway: Always patch third-party web applications like FreePBX. A simple SQLi can quickly escalate to a full system compromise if file system permissions and cron/incron jobs are not properly secured.
-
-I've documented the entire step-by-step solution in my GitHub repository. Check it out here: [Link einfügen]
-
-#HackTheBox #CyberSecurity #PenetrationTesting #CVE202557819 #FreePBX #InfoSec #RedTeam #LinuxPrivEsc
-
 
 
 
