@@ -64,6 +64,8 @@ After obtaining the root shell, the flags were retrieved:
 🧹 4. Cleanup
 
 The webshell (shell.php) created during the attack was manually removed to clean up traces.
+
+
 📝 Conclusion
 
 The "Connected" machine demonstrates the danger of unpatched web applications (FreePBX) and the chaining of vulnerabilities (SQLi -> RCE -> Root). The use of incron for privilege escalation is a classic scenario in Linux environments that utilize file monitoring systems.
