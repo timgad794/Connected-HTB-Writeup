@@ -21,6 +21,8 @@ Results:
    The web server redirected to connected.htb. This was added to the /etc/hosts file.
 
 Analyzing the web application revealed that it was a FreePBX instance. The server was running a vulnerable version susceptible to a known SQL Injection.
+
+
 💥 2. Exploitation
 
 The machine was vulnerable to CVE-2025-57819, an unauthenticated SQL Injection in the checkPasswordReminder endpoint (/admin/ajax.php?module=userman&command=checkPasswordReminder).
@@ -35,6 +37,7 @@ Instead of exploiting the SQL injection manually, a public Proof-of-Concept (PoC
 
    Privilege Escalation: Leverages incron (a file system monitoring service) to execute a script as root.
 
+
 🛠️ Exploit Preparation
 
 Since the system blocked system-wide pip installations (PEP 668), a Python virtual environment was created:
@@ -47,6 +50,7 @@ Simultaneously, a Netcat listener was started to catch the reverse shell:
 ```bash
 nc -lvnp 4444
 ```
+
 The exploit successfully performed the SQL Injection, placed the webshell, and triggered the incron job. Within seconds, a root shell connected back to the listener.
 🏁 3. Flags
 
